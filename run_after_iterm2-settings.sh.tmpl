@@ -18,6 +18,14 @@ set -eu
 defaults write com.googlecode.iterm2 NoSyncTurnOffMouseReportingOnHostChange -bool false
 defaults write com.googlecode.iterm2 NoSyncTurnOffBracketedPasteOnHostChange -bool false
 
+# The profile's "close when session ends" / "never prompt before closing"
+# live in the dynamic profile, but these two don't: iTerm2 keeps the
+# short-lived-session warning's "don't warn" answer as a global key named
+# after the profile's GUID (the Guid in tokyonight.json), and the "closing a
+# window with several tabs" confirmation is app-wide.
+defaults write com.googlecode.iterm2 NeverWarnAboutShortLivedSessions_71FD1FB4-494A-55BA-BAD6-40C86CACEB3F -bool true
+defaults write com.googlecode.iterm2 OnlyWhenMoreTabs -bool false
+
 # TokyoNight inherits from a plain "Default" profile: add it if it's missing,
 # and make TokyoNight the default profile. iTerm2 must be closed for that, so
 # if it's open this leaves a background process to do it when iTerm2 quits.

@@ -393,7 +393,9 @@
       "HotKey Window Reopens On Activation": false,
       "Window Type": 0,
       "Width Percentage": 50,
-      "Height Percentage": 100
+      "Height Percentage": 100,
+      "Close Sessions On End": true,
+      "Prompt Before Closing 2": 0
     }
   ]
 }
