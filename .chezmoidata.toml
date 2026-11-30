@@ -35,7 +35,7 @@ commit = "5d095f60bb4541036b1ace6223409089d32724cd"
 
 [git_pins."romkatv/powerlevel10k"]
 branch = "master"
-commit = "64df59615df306c7a8bb37d0a5a1ebc46337dfb1"
+commit = "50a35cc8d9f1488d18fb8aea6cddcfc31189cc9f"
 
 [git_pins."zsh-users/zsh-completions"]
 branch = "master"
@@ -63,7 +63,7 @@ commit = "f5022035975a6f6822f1bfd6fb3a6300920ff9bc"
 
 [git_pins."wfxr/forgit"]
 branch = "main"
-commit = "8b638f4765cabe41bf3e86196cfcce388daa9266"
+commit = "b9cf76a218dae1867b81f61eb3cdb3212302dd5c"
 
 [git_pins."paulirish/git-open"]
 branch = "master"
@@ -100,7 +100,7 @@ commit = "a6daea6359b1fc2b70873e7854eba5996e681e11"
 
 [git_pins."greymd/docker-zsh-completion"]
 branch = "master"
-commit = "00e64ca9c6766aae8021ef312c36a1dbd75edc17"
+commit = "f4f50491afc0b2cf03b12ab4f41245eb6a83f420"
 
 [git_pins."z-shell/zsh-eza"]
 branch = "main"
@@ -112,7 +112,7 @@ commit = "6f9d8951b3330593ceb66972a71a067793b0981e"
 
 [git_pins."ohmyzsh/ohmyzsh"]
 branch = "master"
-commit = "c0140703a53eb0d22be44f7bac318d0baacc927c"
+commit = "87aa1a9b892a3b150f93c53b577a2ec67e617f30"
 
 [git_pins."gpakosz/.tmux"]
 branch = "master"
