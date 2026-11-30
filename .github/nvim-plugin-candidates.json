@@ -1,38 +1,50 @@
 {
- "mini.ai": [
+ "astrocommunity": [
   {
-   "commit": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8",
-   "seen": "2026-11-23"
+   "commit": "a7f6b7d6c8d12b783484e9988ec1718affccfdff",
+   "seen": "2026-11-30"
   }
  ],
- "neotest-golang": [
+ "claudecode.nvim": [
   {
-   "commit": "328186b65409afc85412295e7583537d75003ece",
-   "seen": "2026-11-23"
+   "commit": "8bcc7bb816750405b624b4a4e05f9ef367715d1e",
+   "seen": "2026-11-30"
   }
  ],
- "nvim-lspconfig": [
+ "package-info.nvim": [
   {
-   "commit": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
-   "seen": "2026-11-23"
+   "commit": "26cf400c8807bba44be3d904e861badf82d94f55",
+   "seen": "2026-11-30"
   }
  ],
  "render-markdown.nvim": [
   {
-   "commit": "a67f826164c38c836fc6060f32b275c4c43317a7",
-   "seen": "2026-11-23"
+   "commit": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
+   "seen": "2026-11-30"
   }
  ],
  "schemastore.nvim": [
   {
-   "commit": "ffbe34a31de0cf696f688e7d9e226dc5b86b4323",
-   "seen": "2026-11-23"
+   "commit": "b3025386000bbaacb3d63565011f33e726084116",
+   "seen": "2026-11-30"
   }
  ],
  "smart-splits.nvim": [
   {
    "commit": "ba2850ff3d3b09785a7105c69d06a12117d4b97d",
    "seen": "2026-11-02"
+  }
+ ],
+ "sqls.nvim": [
+  {
+   "commit": "eaecd949e082b96e66533034adde60828c828990",
+   "seen": "2026-11-30"
+  }
+ ],
+ "tokyonight.nvim": [
+  {
+   "commit": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+   "seen": "2026-11-30"
   }
  ]
 }
