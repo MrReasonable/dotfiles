@@ -1,20 +1,38 @@
 {
  "greymd/docker-zsh-completion": [
   {
-   "commit": "8125b1b372c10a56efdcbb227166a9bc80544c55",
-   "seen": "2026-11-30"
+   "commit": "14c5aff566fb002a403eb0dad01a5442d855f951",
+   "seen": "2026-12-07"
   }
  ],
  "ohmyzsh/ohmyzsh": [
   {
-   "commit": "f8277e5043302a15094bedffcaca48e497fbcbac",
-   "seen": "2026-11-30"
+   "commit": "2dee1cb94f5221de0bc13f4f3fa3680d58207f9e",
+   "seen": "2026-12-07"
+  }
+ ],
+ "papanito/cheats": [
+  {
+   "commit": "c05afd70505c1aa5e9f384918870b8b4d77ffcec",
+   "seen": "2026-12-07"
+  }
+ ],
+ "romkatv/powerlevel10k": [
+  {
+   "commit": "610ca4e33874c424acf85b3a533b0a63ba92dfdb",
+   "seen": "2026-12-07"
+  }
+ ],
+ "wfxr/forgit": [
+  {
+   "commit": "bcbe2c7e0fc3cfaa44c09bf74689b19bc8a5d1ae",
+   "seen": "2026-12-07"
   }
  ],
  "zsh-users/zsh-completions": [
   {
-   "commit": "80894dac232285a66df20c75ad21310640ffcb7d",
-   "seen": "2026-11-30"
+   "commit": "b5956035a7307e7e0a87a2f2937ad9c715cca72e",
+   "seen": "2026-12-07"
   }
  ]
 }
