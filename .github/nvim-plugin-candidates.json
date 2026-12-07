@@ -1,50 +1,50 @@
 {
- "astrocommunity": [
-  {
-   "commit": "a7f6b7d6c8d12b783484e9988ec1718affccfdff",
-   "seen": "2026-11-30"
-  }
- ],
  "claudecode.nvim": [
   {
-   "commit": "8bcc7bb816750405b624b4a4e05f9ef367715d1e",
-   "seen": "2026-11-30"
+   "commit": "b9a7edf6056c0e8995c75634f588413b3b83ac01",
+   "seen": "2026-12-07"
   }
  ],
- "package-info.nvim": [
+ "nvim-lsp-file-operations": [
   {
-   "commit": "26cf400c8807bba44be3d904e861badf82d94f55",
-   "seen": "2026-11-30"
+   "commit": "ee6f40092c08d1e8234225a192938fb153818aa8",
+   "seen": "2026-12-07"
+  }
+ ],
+ "oil.nvim": [
+  {
+   "commit": "b01b38ee78db96404c139f6c8f50a44be55fe66e",
+   "seen": "2026-12-07"
+  }
+ ],
+ "overseer.nvim": [
+  {
+   "commit": "cee39c5d6f28285ea739c036f62a220555b09d59",
+   "seen": "2026-12-07"
+  }
+ ],
+ "precognition.nvim": [
+  {
+   "commit": "1b9d115f493ead89612669f4c51e74992205c2e3",
+   "seen": "2026-12-07"
   }
  ],
  "render-markdown.nvim": [
   {
-   "commit": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
-   "seen": "2026-11-30"
+   "commit": "d0eec75532054052517b493f70d9e804fb40a35c",
+   "seen": "2026-12-07"
   }
  ],
  "schemastore.nvim": [
   {
-   "commit": "b3025386000bbaacb3d63565011f33e726084116",
-   "seen": "2026-11-30"
+   "commit": "29a31ff8c72c34590cac43af55e954cd9c19d830",
+   "seen": "2026-12-07"
   }
  ],
  "smart-splits.nvim": [
   {
    "commit": "ba2850ff3d3b09785a7105c69d06a12117d4b97d",
    "seen": "2026-11-02"
-  }
- ],
- "sqls.nvim": [
-  {
-   "commit": "eaecd949e082b96e66533034adde60828c828990",
-   "seen": "2026-11-30"
-  }
- ],
- "tokyonight.nvim": [
-  {
-   "commit": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
-   "seen": "2026-11-30"
   }
  ]
 }
