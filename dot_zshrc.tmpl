@@ -411,7 +411,26 @@ _proto_sync() { ( builtin cd ~/.proto && proto install ) }
 
 # Neovim plugins at the commits in lazy-lock.json (bumped weekly, 7+ days old,
 # by a GitHub Action). `:Lazy update` would skip that wait.
-_nvim_sync() { (( $+commands[nvim] )) && nvim --headless "+Lazy! restore" +qa >/dev/null 2>&1 }
+#
+# Restore can undo the very lock it's meant to apply: when the pulled config
+# adds a plugin that isn't installed yet, lazy's startup install rewrites the
+# WHOLE lock from the commits currently checked out, before restore reads it
+# (seen in the AstroNvim v7 upgrade, 2026-12-14: everything went back to v6).
+# The lock is only ever changed by the bot, so a lock that differs from git
+# after restore means that happened: put git's version back and restore again,
+# now with nothing left to install. Still different = a real failure, so say so.
+_nvim_sync() {
+  (( $+commands[nvim] )) || return 0
+  local src lock=nvim/lazy-lock.json
+  src=$(chezmoi source-path) || return 1
+  nvim --headless "+Lazy! restore" +qa >/dev/null 2>&1
+  git -C "$src" diff --quiet -- "$lock" && return 0
+  git -C "$src" checkout -- "$lock"
+  nvim --headless "+Lazy! restore" +qa >/dev/null 2>&1
+  git -C "$src" diff --quiet -- "$lock" && return 0
+  print -u2 "_nvim_sync: plugins don't match $src/$lock (see: git -C $src diff $lock)"
+  return 1
+}
 
 # zsh plugins aren't updated here: their commits are pinned in the dotfiles
 # (see .chezmoidata.toml), and `chezmoi update` moves them when a pin changes.
