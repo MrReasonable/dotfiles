@@ -10,6 +10,7 @@
  "astrotheme": "AstroNvim/astrotheme",
  "astroui": "AstroNvim/astroui",
  "auto-dark-mode.nvim": "f-person/auto-dark-mode.nvim",
+ "backend-tmux": "smart-splits-nvim/backend-tmux",
  "better-escape.nvim": "max397574/better-escape.nvim",
  "blink.cmp": "saghen/blink.cmp",
  "blink.compat": "saghen/blink.compat",

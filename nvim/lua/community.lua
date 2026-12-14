@@ -44,6 +44,12 @@ return {
   { import = "astrocommunity.ai.claudecode-nvim" },
 
   -- Getting around
+  -- Ctrl-h/j/k/l across Neovim splits and tmux panes. smart-splits v3 (AstroNvim
+  -- v7) moved multiplexer support out into backend plugins; without this one
+  -- Neovim never sets @pane-is-vim, so dot_tmux.conf.local's bindings stop
+  -- handing over at the edge of Neovim. The backend writes @pane-is-vim = 1,
+  -- the value those bindings test for.
+  { import = "astrocommunity.split-and-window.smart-splits-backend-tmux" },
   { import = "astrocommunity.motion.flash-nvim" }, -- `s` + 2 chars jumps anywhere on screen
   { import = "astrocommunity.motion.harpoon" }, -- pin your working files to single keys
   { import = "astrocommunity.file-explorer.oil-nvim" }, -- <Leader>O: edit a folder like a text file

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A [chezmoi](https://www.chezmoi.io) source directory (`~/.local/share/chezmoi`, repo `MrReasonable/dotfiles`) for macOS, Debian/Ubuntu Linux and WSL2: zsh (zi + Powerlevel10k), tmux (Oh my tmux!), Neovim (AstroNvim v6), iTerm2, and CLI tools pinned with proto. README.md is the user-facing doc and has a path-by-path table under "How it's put together"; keep it in step when you change behaviour it describes.
+A [chezmoi](https://www.chezmoi.io) source directory (`~/.local/share/chezmoi`, repo `MrReasonable/dotfiles`) for macOS, Debian/Ubuntu Linux and WSL2: zsh (zi + Powerlevel10k), tmux (Oh my tmux!), Neovim (AstroNvim v7), iTerm2, and CLI tools pinned with proto. README.md is the user-facing doc and has a path-by-path table under "How it's put together"; keep it in step when you change behaviour it describes.
 
 ## The rule everything is built around: pinned, and 7 days old
 
@@ -51,7 +51,7 @@ Details that matter when editing this machinery:
 ## Neovim (`nvim/`)
 
 - **Not deployed by chezmoi.** `~/.config/nvim` is a symlink into this directory (`dot_config/symlink_nvim.tmpl`), so edits take effect immediately and lazy.nvim writes `lazy-lock.json` straight into the repo.
-- Load order (`lua/lazy_setup.lua`): AstroNvim (`version = "^6"`), then `lua/community.lua` (AstroCommunity imports: language packs, colorscheme, motions…), then `lua/plugins/*.lua` (overrides and additions), then `lua/polish.lua`. `checker` is off on purpose, so lazy doesn't nag about updates.
+- Load order (`lua/lazy_setup.lua`): AstroNvim (`version = "^7"`), then `lua/community.lua` (AstroCommunity imports: language packs, colorscheme, motions…), then `lua/plugins/*.lua` (overrides and additions), then `lua/polish.lua`. `checker` is off on purpose, so lazy doesn't nag about updates.
 - `lua/plugins/plugin-sources.lua` points plugins whose repo has moved at their current URL (`optional = true`, so it only changes where they come from, without adding them). Keep it in step with `nvim-plugin-repos.json`.
 - `lua/plugins/user.lua` is the inactive AstroNvim template example (`if true then return {} end`).
 - Lua style: `nvim/.stylua.toml` (2 spaces, 120 columns, no call parentheses) and `nvim/selene.toml` (`std = "neovim"`).
