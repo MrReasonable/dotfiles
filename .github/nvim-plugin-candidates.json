@@ -1,4 +1,10 @@
 {
+ "AstroNvim": [
+  {
+   "commit": "16fb9211aa56dc9deb50dd9025c34ae0736a1dd8",
+   "seen": "2026-12-14"
+  }
+ ],
  "astrocore": [
   {
    "commit": "c535a7b284fc17bde21d5f0ca41e60e2e317e6d1",
@@ -8,6 +14,10 @@
  "claudecode.nvim": [
   {
    "commit": "15e37a55c12f98e0f9e8a064192b8db513643457",
+   "seen": "2026-12-14"
+  },
+  {
+   "commit": "d9ab81b9e21e15f26c6f31bb6b9dae37757a0efe",
    "seen": "2026-12-14"
   }
  ],
@@ -38,6 +48,10 @@
  "schemastore.nvim": [
   {
    "commit": "fedd44cc5302fb574bee8342e076df752d3873e8",
+   "seen": "2026-12-14"
+  },
+  {
+   "commit": "33f83ce6bf28286dcad3283cca304c8104d04420",
    "seen": "2026-12-14"
   }
  ],
