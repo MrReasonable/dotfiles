@@ -1,26 +1,14 @@
 {
  "greymd/docker-zsh-completion": [
   {
-   "commit": "bd5a4edc724bbd2cf5fc5c7f608834da417ebfb5",
-   "seen": "2026-12-14"
+   "commit": "6427a43ae9081d9087d46c58083f586d61dc292a",
+   "seen": "2026-12-21"
   }
  ],
  "ohmyzsh/ohmyzsh": [
   {
-   "commit": "119916dfc2629d3878b9b7ab33282249ac1856e1",
-   "seen": "2026-12-14"
-  }
- ],
- "romkatv/powerlevel10k": [
-  {
-   "commit": "00919c410b0b831044202028b0d77caa1a3a2f5a",
-   "seen": "2026-12-14"
-  }
- ],
- "zsh-users/zsh-completions": [
-  {
-   "commit": "496e684ffa1bc6bb7f89aada79943a40f10b2a00",
-   "seen": "2026-12-14"
+   "commit": "ed33bfec5bad16c62298af5b2a45a18c41eff314",
+   "seen": "2026-12-21"
   }
  ]
 }
