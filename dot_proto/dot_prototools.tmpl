@@ -8,7 +8,8 @@
 # releases come from. `chezmoi update` (update-all) then installs whatever the
 # pins say. To bump something now, edit the version here and chezmoi apply.
 
-# proto itself: runs this version whichever copy of proto you call.
+# proto itself: the install script puts this version in ~/.proto/bin.
+# (proto no longer obeys this pin by itself: see that script.)
 # renovate: datasource=github-releases depName=moonrepo/proto
 proto = "0.65.0"
 

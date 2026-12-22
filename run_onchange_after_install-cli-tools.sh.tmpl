@@ -1,7 +1,9 @@
 #!/bin/sh
 # Installs the global proto toolchain after `chezmoi apply`. chezmoi re-runs
 # this whenever its rendered content changes, i.e. when any config below does:
-#   .prototools: {{ include "dot_proto/dot_prototools.tmpl" | sha256sum }}
+#   .prototools: {{ includeTemplate "dot_proto/dot_prototools.tmpl" . | sha256sum }}
+# (Rendered, not the source: some pins, like delta and jless, are filled in
+# from .chezmoidata.toml, and a bump there changes only the rendered file.)
 {{- range (joinPath .chezmoi.sourceDir "dot_proto/tool-plugins/*.toml*" | glob) }}
 #   {{ base . }}: {{ include . | sha256sum }}
 {{- end }}
@@ -17,8 +19,16 @@ done
 
 # proto itself, on every OS: the prebuilt binary from its GitHub release, at
 # the `proto = ` pin in .prototools, checked against the release's .sha256.
-# After this first copy, proto keeps itself at that pin (whichever copy you
-# run). It used to come from Homebrew on macOS, which has no Intel bottle,
+# Installed when ~/.proto/bin/proto is missing OR reports another version.
+# The pin alone moves nothing: proto stopped re-running itself at a pinned
+# version in 0.47.7 (it made runaway process trees), so `proto install` only
+# unpacks the pinned version into ~/.proto/tools/proto, which nothing runs.
+# Until 2026-12-22 this ran only when the binary was missing, so every machine
+# stayed at whatever proto it first got (this Mac: 0.62.3 with 0.65.0 pinned,
+# missing 0.63.0's trust check for local .prototools).
+# Not `proto upgrade`: with no version it takes the newest release (skipping
+# the 7-day wait), and this way one download path does the checksum check.
+# It used to come from Homebrew on macOS, which has no Intel bottle,
 # so the iMac compiled LLVM and Rust from source just to build it
 # (2026-10-18); and on Linux from the official installer (curl | bash),
 # which takes the newest release, skipping the 7-day wait, and checks
@@ -26,7 +36,7 @@ done
 # download, not a tampered release.
 {{- $proto := include "dot_proto/dot_prototools.tmpl" | regexFind "(?m)^proto = \"[^\"]+\"" | trimPrefix "proto = " | trimAll "\"" }}
 {{- if not $proto }}{{ fail "install-cli-tools: no `proto = \"...\"` pin in dot_proto/dot_prototools.tmpl" }}{{ end }}
-if [ ! -x "$HOME/.proto/bin/proto" ]; then
+if [ "$("$HOME/.proto/bin/proto" --version 2>/dev/null)" != "proto {{ $proto }}" ]; then
   case "$(uname -s) $(uname -m)" in
     "Darwin x86_64") target=x86_64-apple-darwin ;;
     "Darwin arm64") target=aarch64-apple-darwin ;;
@@ -59,7 +69,20 @@ if [ ! -x "$HOME/.proto/bin/proto" ]; then
   fi
   tar -xJf "$tmp/proto.tar.xz" -C "$tmp"
   mkdir -p "$HOME/.proto/bin"
-  install -m 755 "$tmp/proto_cli-$target/proto" "$tmp/proto_cli-$target/proto-shim" "$HOME/.proto/bin/"
+  # Copied in next to the current pair, run once, then renamed over it. A
+  # rename is atomic, so nothing ever sees a half-written proto, and shims
+  # already running keep their old file. A build that can't run here (like
+  # one needing a newer glibc) leaves the current proto in place.
+  for exe in proto proto-shim; do
+    install -m 755 "$tmp/proto_cli-$target/$exe" "$HOME/.proto/bin/$exe.new"
+  done
+  if [ "$("$HOME/.proto/bin/proto.new" --version 2>/dev/null)" != "proto {{ $proto }}" ]; then
+    rm -f "$HOME/.proto/bin/proto.new" "$HOME/.proto/bin/proto-shim.new"
+    echo "proto: the downloaded {{ $proto }} doesn't run here; kept the current one" >&2
+    exit 1
+  fi
+  mv -f "$HOME/.proto/bin/proto-shim.new" "$HOME/.proto/bin/proto-shim"
+  mv -f "$HOME/.proto/bin/proto.new" "$HOME/.proto/bin/proto"
 fi
 
 # Install everything pinned in ~/.proto/.prototools that's missing.

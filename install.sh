@@ -160,7 +160,7 @@ if [ "$os" = Darwin ] && brew list --formula chezmoi >/dev/null 2>&1; then
 fi
 # Homebrew's proto: the install script now fetches proto's own release binary
 # (Homebrew has no Intel bottle, so it compiled LLVM and Rust to build it), and
-# proto keeps itself at its pin from there. Brew's copy is only a stale extra.
+# keeps ~/.proto/bin/proto at its pin from there. Brew's copy is a stale extra.
 if [ "$os" = Darwin ] && brew list --formula proto >/dev/null 2>&1; then
   if confirm "Uninstall Homebrew's proto (replaced by ~/.proto/bin/proto)?"; then
     brew uninstall proto
