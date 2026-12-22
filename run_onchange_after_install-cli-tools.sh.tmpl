@@ -85,9 +85,23 @@ if [ "$("$HOME/.proto/bin/proto" --version 2>/dev/null)" != "proto {{ $proto }}"
   mv -f "$HOME/.proto/bin/proto.new" "$HOME/.proto/bin/proto"
 fi
 
-# Install everything pinned in ~/.proto/.prototools that's missing.
 export PATH="$HOME/.proto/bin:$HOME/.proto/shims:$PATH"
-cd "$HOME/.proto" && proto install
+cd "$HOME/.proto"
+# Drop tool versions (and plugins, caches, trust records for paths that are
+# gone) unused for 30+ days. Nothing else does: every pin bump left the old
+# version behind, 11 GB by 2026-12-22 (18 node, 24 pnpm). Runs whenever a pin
+# moves, so a version replaced by a bump goes on a later run, once it has gone
+# 30 days without use. `proto clean` goes only by last use and doesn't spare
+# pinned versions, so a rarely run pinned tool can go too: hence BEFORE
+# `proto install`, which puts it straight back. Not the `auto-clean` setting:
+# same rule, but it also runs after `proto status` and others, with nothing
+# reinstalling afterwards. A project's own older versions are re-fetched by
+# `proto install` (or auto-install) in that project. Warns only on failure:
+# tidying isn't worth failing `chezmoi apply` over.
+proto clean --days 30 --yes >/dev/null ||
+  echo "warning: proto clean failed; old tool versions were kept" >&2
+# Install everything pinned in ~/.proto/.prototools that's missing.
+proto install
 # Rebuild shims/bins so plugin changes (e.g. renamed executables) take effect.
 proto regen --bin
 
