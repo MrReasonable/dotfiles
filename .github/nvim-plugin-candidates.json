@@ -1,50 +1,68 @@
 {
- "AstroNvim": [
+ "clangd_extensions.nvim": [
   {
-   "commit": "9ab4c7cba33688ad0f59daa28e91f5620a22a266",
-   "seen": "2026-12-21"
+   "commit": "ec8fb15e9ae47c8b51e90c8261a0139da98f67b3",
+   "seen": "2026-12-28"
   }
  ],
- "astrocommunity": [
+ "cmake-tools.nvim": [
   {
-   "commit": "7bcabe72c0accd1676f2e7d8a71603f1fb07b9b1",
-   "seen": "2026-12-21"
+   "commit": "56338e1e2c58b4a94db969251cab4963d3fc241a",
+   "seen": "2026-12-28"
   }
  ],
- "astrocore": [
+ "grug-far.nvim": [
   {
-   "commit": "ea9b22aff1c49d117ae32cd459c3554a69294da8",
-   "seen": "2026-12-21"
+   "commit": "2ae674a4e8decb5f5eee099d573fa551e8761f6b",
+   "seen": "2026-12-28"
   }
  ],
- "chezmoi.nvim": [
+ "lazy.nvim": [
   {
-   "commit": "bbe20ff88c34660de43daddc7eded5d7b83839e8",
-   "seen": "2026-12-21"
+   "commit": "bd97f99410c0297f142a22fed82620876ac78a49",
+   "seen": "2026-12-28"
   }
  ],
- "crates.nvim": [
+ "none-ls.nvim": [
   {
-   "commit": "c5c50753e2b067b0a78eb96e6b3abccd960f7b8d",
-   "seen": "2026-12-21"
+   "commit": "838f6f9df491bf0d3e5afc91866a052ed5d6e680",
+   "seen": "2026-12-28"
+  }
+ ],
+ "nvim-dap": [
+  {
+   "commit": "844fb68fb8716fb85e68e133668f4f195ac7aa5f",
+   "seen": "2026-12-28"
   }
  ],
  "nvim-lsp-file-operations": [
   {
-   "commit": "ccda0122157b7c7e7ee71e607d83919842a5f58e",
-   "seen": "2026-12-21"
+   "commit": "5e9c9750012878719590576b01d70def3893ff50",
+   "seen": "2026-12-28"
   }
  ],
- "nvim-lspconfig": [
+ "nvim-treesitter": [
   {
-   "commit": "f196f193519c804a86a0bf84d31663c3e80f6625",
-   "seen": "2026-12-21"
+   "commit": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+   "seen": "2026-12-28"
+  }
+ ],
+ "nvim-ts-autotag": [
+  {
+   "commit": "dbecc3dacf47cfb6a68c444fc2243034986a61ee",
+   "seen": "2026-12-28"
+  }
+ ],
+ "render-markdown.nvim": [
+  {
+   "commit": "980585a14875971b375d7736e1ac35152834fce0",
+   "seen": "2026-12-28"
   }
  ],
  "schemastore.nvim": [
   {
-   "commit": "1d0f91de33e3c508cd872129332704a4201d262c",
-   "seen": "2026-12-21"
+   "commit": "c0d0c784f2be152608edd9ce14d0a5142f0f2891",
+   "seen": "2026-12-28"
   }
  ],
  "smart-splits.nvim": [
@@ -53,10 +71,10 @@
    "seen": "2026-11-02"
   }
  ],
- "tokyonight.nvim": [
+ "undotree": [
   {
-   "commit": "590951094a8f0b422b17c45788500fd719de86aa",
-   "seen": "2026-12-21"
+   "commit": "4725ab781112592e8cf13e457d4c13a038c9ebd0",
+   "seen": "2026-12-28"
   }
  ]
 }
