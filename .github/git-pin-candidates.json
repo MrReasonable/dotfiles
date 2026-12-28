@@ -1,14 +1,26 @@
 {
  "greymd/docker-zsh-completion": [
   {
-   "commit": "6427a43ae9081d9087d46c58083f586d61dc292a",
-   "seen": "2026-12-21"
+   "commit": "a467b525351ebd24b6f8b32b006df8b500ebc974",
+   "seen": "2026-12-28"
   }
  ],
  "ohmyzsh/ohmyzsh": [
   {
-   "commit": "ed33bfec5bad16c62298af5b2a45a18c41eff314",
-   "seen": "2026-12-21"
+   "commit": "aa66aabd6b64e90c66d9e177bcd0d8e01c0201a5",
+   "seen": "2026-12-28"
+  }
+ ],
+ "wfxr/forgit": [
+  {
+   "commit": "5af3c3202d639d031a0b003f7e83afc53eda7fa8",
+   "seen": "2026-12-28"
+  }
+ ],
+ "zsh-users/zsh-completions": [
+  {
+   "commit": "679bff94cdb7ff19cdc97b13dafdc1d57ff9fcca",
+   "seen": "2026-12-28"
   }
  ]
 }

@@ -100,7 +100,7 @@ commit = "a6daea6359b1fc2b70873e7854eba5996e681e11"
 
 [git_pins."greymd/docker-zsh-completion"]
 branch = "master"
-commit = "bd5a4edc724bbd2cf5fc5c7f608834da417ebfb5"
+commit = "6427a43ae9081d9087d46c58083f586d61dc292a"
 
 [git_pins."z-shell/zsh-eza"]
 branch = "main"
@@ -112,7 +112,7 @@ commit = "6f9d8951b3330593ceb66972a71a067793b0981e"
 
 [git_pins."ohmyzsh/ohmyzsh"]
 branch = "master"
-commit = "119916dfc2629d3878b9b7ab33282249ac1856e1"
+commit = "ed33bfec5bad16c62298af5b2a45a18c41eff314"
 
 [git_pins."gpakosz/.tmux"]
 branch = "master"
