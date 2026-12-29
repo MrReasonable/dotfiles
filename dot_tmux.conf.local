@@ -183,14 +183,13 @@ tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_9,#{
 
 # Make the active pane easy to spot: tmux only draws lines between panes, never
 # around the window's edge, and with two panes colours just half of the shared
-# line. So: heavy lines, arrows pointing at the active pane, and a title line on
-# top of every pane (number and command), filled with blue on the active one.
+# line. So: heavy lines, and arrows pointing at the active pane (plus the dimmed
+# text above). No pane-border-status title line: it costs a row in every pane,
+# even in windows that aren't split.
 setw -g pane-border-lines heavy
 %if #{>=:#{version},3.3}
 setw -g pane-border-indicators both
 %endif
-setw -g pane-border-status top
-setw -g pane-border-format "#{?pane_active,#[fg=$tmux_conf_theme_colour_1 bg=$tmux_conf_theme_colour_4 bold],#[fg=$tmux_conf_theme_window_fg]} #{pane_index} #{pane_current_command} #[default]"
 
 # pane indicator colours (when you hit <prefix> + q)
 tmux_conf_theme_pane_indicator="$tmux_conf_theme_colour_4"
