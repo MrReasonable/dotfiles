@@ -61,7 +61,8 @@ The rest of this README is the same thing step by step.
 - **direnv** with micromamba: `cd` into a project and its environment
   activates.
 - **iTerm2** (macOS): a TokyoNight profile that switches with light/dark
-  mode, and a double-tap-Ctrl hotkey window.
+  mode, a slightly transparent, blurred background, HDR text and cursor on
+  displays that support it, and a double-tap-Ctrl hotkey window.
 
 ## macOS
 

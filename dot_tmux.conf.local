@@ -154,7 +154,11 @@ tmux_conf_theme_window_bg="default"
 # highlight focused pane, possible values are:
 #   - true
 #   - false (default)
-tmux_conf_theme_highlight_focused_pane=true
+# Off since 2026-12-29: the highlight paints an explicit pane background, which
+# iTerm2 draws opaque now that only the *default* background is transparent
+# (that iTerm2 setting is what keeps powerline segments solid). The active pane
+# border still shows focus.
+tmux_conf_theme_highlight_focused_pane=false
 
 # focused pane colours:
 tmux_conf_theme_focused_pane_bg="$tmux_conf_theme_colour_1"

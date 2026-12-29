@@ -26,6 +26,13 @@ defaults write com.googlecode.iterm2 NoSyncTurnOffBracketedPasteOnHostChange -bo
 defaults write com.googlecode.iterm2 NeverWarnAboutShortLivedSessions_71FD1FB4-494A-55BA-BAD6-40C86CACEB3F -bool true
 defaults write com.googlecode.iterm2 OnlyWhenMoreTabs -bool false
 
+# Let iTerm2 draw interface effects (e.g. the selected tab's outline) brighter
+# than white on HDR displays. The HDR text and cursor settings are in the
+# profile; this one is app-wide and read at launch. iTerm2 leaves it off by
+# default because it "can cause hangs on some systems": if iTerm2 starts
+# freezing, set this to false first.
+defaults write com.googlecode.iterm2 AllowHDR -bool true
+
 # TokyoNight inherits from a plain "Default" profile: add it if it's missing,
 # and make TokyoNight the default profile. iTerm2 must be closed for that, so
 # if it's open this leaves a background process to do it when iTerm2 quits.

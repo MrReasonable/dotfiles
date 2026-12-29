@@ -373,7 +373,7 @@
         "Green Component": 0.7568627450980392,
         "Red Component": 0.7176470588235294
       },
-      "Transparency": 0.08,
+      "Transparency": 0.25,
       "Use Separate Colors for Light and Dark Mode": true,
       "Mouse Reporting": true,
       "Mouse Reporting allow mouse wheel": true,
@@ -395,7 +395,21 @@
       "Width Percentage": 50,
       "Height Percentage": 100,
       "Close Sessions On End": true,
-      "Prompt Before Closing 2": 0
+      "Prompt Before Closing 2": 0,
+      "HDR Text (Dark)": true,
+      "HDR Cursor (Dark)": true,
+      "HDR Text (Light)": true,
+      "HDR Cursor (Light)": true,
+      "HDR Cursor Brightness (Dark)": 1.5,
+      "HDR Cursor Brightness (Light)": 1.5,
+      "HDR Text Brightness (Dark)": 2.25,
+      "HDR Text Brightness (Light)": 2.25,
+      "Only The Default BG Color Uses Transparency": true,
+      "Blur": true,
+      "Blur Radius": 5.0,
+      "Use Cursor Guide (Dark)": false,
+      "Use Cursor Guide (Light)": false,
+      "Use Theme Mark Colors": true
     }
   ]
 }
