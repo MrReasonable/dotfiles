@@ -54,7 +54,7 @@ eza_dir() { if [ "$(mode)" = light ]; then echo "$HOME/.config/eza/day"; else ec
 # profile's. it2 changes the running iTerm2 only, not tokyonight.json, so this
 # has to run again after iTerm2 restarts or re-reads that file: hence tmux's
 # client-attached hook and run_after_iterm2-settings.sh, besides mode changes.
-light_transparency=0.13
+light_transparency=0.15
 iterm_sync() {
   it2=/Applications/iTerm.app/Contents/Resources/utilities/it2
   profile="$HOME/Library/Application Support/iTerm2/DynamicProfiles/tokyonight.json"
