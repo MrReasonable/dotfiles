@@ -472,6 +472,8 @@ bind C-a send-prefix
 set-hook -g client-light-theme 'run-shell -b "$HOME/.local/bin/appearance tmux-sync"'
 set-hook -g client-dark-theme 'run-shell -b "$HOME/.local/bin/appearance tmux-sync"'
 run-shell -b '$HOME/.local/bin/appearance tmux-sync'
+# A restarted iTerm2 is back at its profile's (dark mode) transparency
+set-hook -g client-attached 'run-shell -b "$HOME/.local/bin/appearance iterm-sync"'
 
 # <prefix> C-g: navi cheatsheets from ANY program in a pane (vim, psql, ssh...):
 # opens navi in a split, then pastes the chosen command into the pane you were

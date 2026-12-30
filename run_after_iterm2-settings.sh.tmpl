@@ -37,4 +37,8 @@ defaults write com.googlecode.iterm2 AllowHDR -bool true
 # and make TokyoNight the default profile. iTerm2 must be closed for that, so
 # if it's open this leaves a background process to do it when iTerm2 quits.
 "$HOME/.local/bin/iterm2-default-profile" --ensure
+
+# If this apply rewrote the profile, iTerm2 has just gone back to its (dark
+# mode) transparency; put light mode's back.
+"$HOME/.local/bin/appearance" iterm-sync || echo "couldn't set iTerm2's transparency for this mode" >&2
 {{ end -}}

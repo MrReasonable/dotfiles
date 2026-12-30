@@ -18,6 +18,8 @@
 #                         picks the palette in ~/.tmux.conf.local) only when it
 #                         changed. Called from tmux's client-light/dark-theme
 #                         hooks, at config load, and every status refresh.
+#                         Also runs iterm-sync when it changed.
+#   appearance iterm-sync set iTerm2's transparency for the current mode (macOS)
 set -eu
 
 mode() {
@@ -46,6 +48,26 @@ fzf_colors() {
 colorfgbg() { if [ "$(mode)" = light ]; then echo "0;15"; else echo "15;0"; fi; }
 eza_dir() { if [ "$(mode)" = light ]; then echo "$HOME/.config/eza/day"; else echo "$HOME/.config/eza/storm"; fi; }
 
+# iTerm2 has per-mode colours but only one transparency per profile, and what
+# suits dark mode makes light mode muddy (dark things show through a pale
+# background). So light mode gets its own value here; dark mode uses the
+# profile's. it2 changes the running iTerm2 only, not tokyonight.json, so this
+# has to run again after iTerm2 restarts or re-reads that file: hence tmux's
+# client-attached hook and run_after_iterm2-settings.sh, besides mode changes.
+light_transparency=0.10
+iterm_sync() {
+  it2=/Applications/iTerm.app/Contents/Resources/utilities/it2
+  profile="$HOME/Library/Application Support/iTerm2/DynamicProfiles/tokyonight.json"
+  # Nothing to do off macOS, without iTerm2, or while it's closed
+  [ -x "$it2" ] && [ -f "$profile" ] && pgrep -xq iTerm2 || return 0
+  if [ "$(mode)" = light ]; then
+    value=$light_transparency
+  else
+    value=$(plutil -extract Profiles.0.Transparency raw "$profile")
+  fi
+  "$it2" profile set TokyoNight transparency "$value" >/dev/null
+}
+
 case "${1-}" in
   "") mode ;;
   fzf) fzf_colors ;;
@@ -60,7 +82,10 @@ case "${1-}" in
     have=$(tmux show-options -gqv @theme)
     [ "$want" = "$have" ] && exit 0
     tmux set-option -g @theme "$want"
+    # Cosmetic, so a failure mustn't stop the config reload below
+    iterm_sync || echo "appearance: couldn't set iTerm2's transparency" >&2
     tmux source-file "$HOME/.tmux.conf"
     ;;
-  *) echo "usage: appearance [fzf|env|tmux-sync]" >&2; exit 64 ;;
+  iterm-sync) iterm_sync ;;
+  *) echo "usage: appearance [fzf|env|tmux-sync|iterm-sync]" >&2; exit 64 ;;
 esac
